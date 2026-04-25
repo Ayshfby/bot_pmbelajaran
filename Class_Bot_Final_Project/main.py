@@ -21,7 +21,50 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 # =========================
 @bot.event
 async def on_ready():
-    print(f"Bot sudah login sebagai {bot.user}")
+
+    print(f"{bot.user} online")
+
+
+    for guild in bot.guilds:
+
+        for channel in guild.text_channels:
+
+            if channel.name in [
+               "matematika",
+               "fisika",
+               "kimia",
+               "biologi"
+            ]:
+
+                await channel.send(
+"""🤖 **CLASSBOT AKTIF**
+
+📚 Command Guru
+!materi (pastikan ada file PDF yang di-attach)
+!tugas (pastikan ada deskripsi tugas dan deadline, opsional attach file)
+!cek_tugas <masukkan ID tugas>
+!nilai <masukkan ID tugas> <masukkan poin>
+!tolak <masukkan ID tugas>
+importquiz <nama channel mapel> <judul quiz> (pastikan ada file txt yang di-attach dengan format (soal|jawaban A|jawaban B|jawaban C|jawaban D|jawaban benar))
+!startquiz <masukkan ID quiz>
+!nextsoal (pastikan quiz aktif)
+!setjadwal <hari> <jam:menit> (pastikan di channel yang ingin di-set jadwalnya)
+
+
+
+🎓 Command general
+!submit <masukkan ID tugas> (pastikan ada attachment file jawaban)
+!jawab <A/B/C/D>
+!poin
+!leaderboard
+!materi_list
+!baca <masukkan ID materi>
+!quizrank
+!rank (untuk cek rank di channel)
+
+Bot siap digunakan.
+"""
+                )
 
 # =========================
 # 📦 LOAD SEMUA COGS
